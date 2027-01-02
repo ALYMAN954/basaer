@@ -75,7 +75,7 @@ def duration(vid):
 
 
 def clean_title(t):
-    t = re.sub(r"#\S+", " ", t)
+    t = re.sub(r"\s*\|\s*سورة\s.*$", "", re.sub(r"#\S+", " ", t))  # «الآية | سورة كذا»
     return " ".join(re.sub(r"\s[:_]\s", " ", t).split()) or t
 
 
@@ -91,7 +91,7 @@ def guess(v, quran):
     m = re.search(r"بصوت الشيخ\s*:?\s*(.+)", clean_title(v["raw"]))
     if m:
         r["reciter"] = m.group(1).strip(" _:")
-    if "قصه" in n:
+    if "قصه" in n or "قصص_دينيه" in raw or "قصص دينيه" in raw:
         r["cat"] = "stories"
     elif r.get("surah") and not v["short"]:
         r["cat"] = "surahs"
